@@ -1,0 +1,30 @@
+model_id: yolo11m_coco
+display_name: "YOLO11m (COCO General-Purpose)"
+backend: ultralytics
+supports_roles: false
+license: "AGPL-3.0"
+source_url: "https://docs.ultralytics.com/models/yolo11"
+pretraining_dataset: "COCO 2017 (80 classes)"
+notes: >-
+  General-purpose pretrained object detection baseline. Maps COCO class
+  'person' (id 0) to canonical 'person' and 'sports ball' (id 32) to canonical
+  'ball'. Role classification (player / goalkeeper / referee) is not supported
+  and is reported as N/A in Protocol B.
+
+weights:
+  source: ultralytics_asset
+  name: yolo11m.pt
+  url: "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11m.pt"
+
+class_mapping:
+  - raw_name: person
+    canonical: person
+    role: null
+  - raw_name: "sports ball"
+    canonical: ball
+    role: ball
+
+defaults:
+  imgsz: 640
+  nms_iou: 0.7
+  max_det: 300

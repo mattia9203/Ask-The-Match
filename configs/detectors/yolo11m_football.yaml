@@ -1,0 +1,36 @@
+model_id: yolo11m_football
+display_name: "YOLO11m (Football-Specific)"
+backend: ultralytics
+supports_roles: true
+license: "AGPL-3.0"
+source_url: "https://huggingface.co/martinjolif/yolo-football-player-detection"
+pretraining_dataset: "martinjolif/football-player-detection (Roboflow Universe, CC BY 4.0)"
+notes: >-
+  Ultralytics YOLO11m fine-tuned for football entity detection (player,
+  goalkeeper, referee, ball). Pinned to verified Hugging Face commit revision.
+  See docs/DATASETS_AND_MODELS.md for provenance and dataset overlap caveats.
+
+weights:
+  source: huggingface
+  repo_id: martinjolif/yolo-football-player-detection
+  filename: yolo-football-player-detection.pt
+  revision: "5e83fafa8d564243001ce8e063612a618a138fbe"
+
+class_mapping:
+  - raw_name: player
+    canonical: person
+    role: player
+  - raw_name: goalkeeper
+    canonical: person
+    role: goalkeeper
+  - raw_name: referee
+    canonical: person
+    role: referee
+  - raw_name: ball
+    canonical: ball
+    role: ball
+
+defaults:
+  imgsz: 640
+  nms_iou: 0.7
+  max_det: 300
